@@ -1,0 +1,20 @@
+# Binaries
+/scraper*
+
+# Output
+/output/
+
+# Config
+/config.yaml
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
