@@ -1,24 +1,24 @@
 # Web Scraper
 
-Web scraper viết bằng **Go**, dùng `chromedp` (headless Chrome) để crawl website và convert nội dung sang Markdown.
+Web scraper written in **Go** that uses `chromedp` (headless Chrome) to crawl websites and convert content to Markdown.
 
-## Yêu cầu
+## Requirements
 
 - Go 1.26+
-- Google Chrome / Chromium (chromedp cần nó để chạy headless)
+- Google Chrome / Chromium (required by `chromedp` for headless execution)
 
-## Cấu trúc
+## Structure
 
 ```
-cmd/scraper/main.go     CLI (Cobra): 2 lệnh `fetch` và `crawl`
-internal/crawler/       Dùng chromedp lấy HTML thật (có scroll để lazy-load)
-internal/parser/        Lọc nội dung theo selector (include/exclude)
+cmd/scraper/main.go     CLI (Cobra): 2 commands, `fetch` and `crawl`
+internal/crawler/       Uses chromedp to fetch real HTML (with scrolling for lazy-loaded content)
+internal/parser/        Filters content by selector (include/exclude)
 internal/converter/     HTML → Markdown
-internal/storage/       Lưu .md theo domain vào output/
-internal/config/        Cấu hình (config.yaml hoặc mặc định)
+internal/storage/       Saves .md files by domain into output/
+internal/config/        Configuration (config.yaml or defaults)
 ```
 
-## Cách chạy
+## How to Run
 
 **1. Build:**
 
@@ -27,7 +27,7 @@ go mod tidy
 go build -o scraper ./cmd/scraper
 ```
 
-**2. Tạo `config.yaml` (tùy chọn)** ở root:
+**2. Create an optional `config.yaml`** in the project root:
 
 ```yaml
 output_dir: "./output"
@@ -40,24 +40,24 @@ selectors:
   exclude: ["nav", "footer", ".sidebar", "script", "style", "iframe", "header", "aside"]
 ```
 
-> Không có file thì chạy config mặc định (`output_dir: ./output`).
+> If the file is omitted, the default configuration is used (`output_dir: ./output`).
 
-**3. Chạy scraper:**
+**3. Run the scraper:**
 
 ```bash
-# Fetch 1 trang
+# Fetch one page
 ./scraper fetch https://example.com
 
-# Fetch từ file (lưu ý: hiện tại code đọc cả file thành 1 chuỗi, nên chỉ nhận file 1 dòng)
+# Fetch from a file (note: the current code reads the entire file as one string, so it only works with a single-line file)
 ./scraper fetch -i urls.txt
 
-# Crawl toàn bộ site theo depth
+# Crawl the entire site by depth
 ./scraper crawl https://example.com --depth 2
 ```
 
-Kết quả lưu dạng `output/<domain>/<path>.md` kèm frontmatter.
+Results are saved as `output/<domain>/<path>.md` with frontmatter.
 
-## Ghi chú
+## Notes
 
-- Lệnh `fetch -i` hiện chỉ đọc cả file thành một chuỗi URL, nên dùng khi file chỉ chứa 1 URL.
-- Cần cài Google Chrome/Chromium trước khi chạy.
+- The `fetch -i` command currently reads the entire file as a single URL string, so it should only be used when the file contains one URL.
+- Google Chrome / Chromium must be installed before running the scraper.
